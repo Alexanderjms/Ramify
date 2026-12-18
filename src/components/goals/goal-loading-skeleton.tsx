@@ -91,8 +91,18 @@ export function GoalSidebarSkeleton() {
   );
 }
 
+const DIAGRAM_ROWS = [
+  { y: 136, width: "w-28" },
+  { y: 204, width: "w-36" },
+  { y: 272, width: "w-44" },
+  { y: 340, width: "w-40" },
+  { y: 408, width: "w-32" },
+];
+
 export function GoalDiagramSkeleton() {
   const { t } = useLanguage();
+  const trunkEnd = DIAGRAM_ROWS[DIAGRAM_ROWS.length - 1].y - 48;
+
   return (
     <div
       role="status"
@@ -101,36 +111,64 @@ export function GoalDiagramSkeleton() {
       className="goal-detail min-w-0"
     >
       <span className="sr-only">{t("Cargando meta…")}</span>
-      <div className="goal-canvas-wrapper">
-        <div className="pointer-events-none absolute left-4 top-4 z-10 flex gap-2">
-          <Skeleton className="h-9 w-32 rounded border border-zinc-800" />
-          <Skeleton className="size-9 rounded border border-zinc-800" />
+      <div className="goal-canvas-wrapper relative">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[52px] top-4 z-10 sm:right-16"
+        >
+          <Skeleton className="h-8 w-24 rounded border border-zinc-800" />
         </div>
         <div
           aria-hidden="true"
-          className="goal-canvas app-scrollbar relative min-h-[min(70svh,560px)] overflow-hidden"
+          className="pointer-events-none absolute right-3 top-4 z-10 sm:right-6"
         >
-          <div className="absolute left-16 top-6 h-[440px] w-px bg-zinc-800" />
-          <Skeleton className="absolute left-[54px] top-6 size-3 rounded-full" />
-          {[0, 1, 2, 3].map((row) => (
+          <Skeleton className="size-8 rounded" />
+        </div>
+        <div
+          aria-hidden="true"
+          className="goal-canvas app-scrollbar relative h-[calc(100dvh-56px-env(safe-area-inset-top))] min-h-[min(70svh,560px)] overflow-hidden"
+        >
+          <svg
+            width="240"
+            height="460"
+            className="pointer-events-none absolute inset-0"
+            fill="none"
+            strokeLinecap="round"
+          >
+            <path
+              d={`M104 -12 C104 32,66 40,66 88 V${trunkEnd}`}
+              className="stroke-zinc-800"
+              strokeWidth="5"
+            />
+            {DIAGRAM_ROWS.map(({ y }) => (
+              <path
+                key={y}
+                d={`M66 ${y - 48} C66 ${y - 24},160 ${y - 24},160 ${y}`}
+                className="stroke-zinc-800"
+                strokeWidth="5"
+              />
+            ))}
+          </svg>
+          {DIAGRAM_ROWS.map(({ y, width }) => (
             <div
-              key={row}
-              className="absolute flex items-center"
-              style={{ top: `${72 + row * 96}px`, left: "64px" }}
+              key={y}
+              className="absolute left-[151px] flex h-[30px] items-center gap-4"
+              style={{ top: `${y - 15}px` }}
             >
-              <span className="h-px w-16 bg-zinc-800" />
-              <Skeleton className="size-2.5 rounded-full" />
-              <Skeleton className="ml-4 h-10 w-44 rounded border border-zinc-800" />
+              <Skeleton className="size-[18px] shrink-0 rounded-full" />
+              <Skeleton className={`h-4 rounded ${width}`} />
             </div>
           ))}
         </div>
-        <div className="pointer-events-none absolute bottom-4 left-4 flex gap-2">
-          {[0, 1, 2, 3].map((item) => (
-            <Skeleton
-              key={item}
-              className="size-9 rounded border border-zinc-800"
-            />
-          ))}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1 rounded-[5px] border border-zinc-800 bg-black p-[5px] sm:bottom-5 sm:right-6"
+        >
+          {["w-7", "w-12", "w-7", "w-7", "w-7", "w-7", "w-7"].map(
+            (width, index) => (
+              <Skeleton key={index} className={`h-7 rounded-[3px] ${width}`} />
+            ),
+          )}
         </div>
       </div>
     </div>
