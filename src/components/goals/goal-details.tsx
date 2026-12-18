@@ -160,12 +160,13 @@ export default function GoalDetails({
     if (!trimmed || (!url && !validText(trimmed, 100))) return false;
     const parentColor =
       all.find((item) => item.id === parent)?.color ?? "#3B82F6";
-    const color = randomGoalColor
-      ? pickUniqueRandomColor(
-          all.map((item) => item.color),
-          parentColor,
-        )
-      : parentColor;
+    const color =
+      !parent && randomGoalColor
+        ? pickUniqueRandomColor(
+            all.map((item) => item.color),
+            parentColor,
+          )
+        : parentColor;
     const item: GoalActivity = {
       id: crypto.randomUUID(),
       name: url ? new URL(url).hostname.slice(0, 100) : trimmed,
