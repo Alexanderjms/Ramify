@@ -394,4 +394,5 @@ export const english: Record<string, string> = {
     "Could not sign in. Please try again with GitHub.",
   "Configura las credenciales de GitHub, AUTH_SECRET y la conexión de Turso en .env para activar el acceso.":
     "Configure GitHub credentials, AUTH_SECRET and the Turso connection in .env to enable sign-in.",
+  "Color aleatorio": "Randomize goal color",
 };

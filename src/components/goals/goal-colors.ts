@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+
 export const GOAL_COLORS_PER_PAGE = 9;
 
 export const goalColors = [
@@ -74,3 +76,84 @@ export const goalColors = [
   ["Carbón", "#27272A"],
   ["Noche", "#312E81"],
 ];
+
+const RANDOM_COLOR_KEY = "ramify:goal-random-color";
+const randomColorListeners = new Set<() => void>();
+
+function getRandomColorSnapshot(): boolean {
+  try {
+    return localStorage.getItem(RANDOM_COLOR_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function getServerRandomColorSnapshot(): boolean {
+  return false;
+}
+
+function subscribeRandomColor(listener: () => void) {
+  randomColorListeners.add(listener);
+  function onStorage(event: StorageEvent) {
+    if (event.key === RANDOM_COLOR_KEY) listener();
+  }
+  window.addEventListener("storage", onStorage);
+  return () => {
+    randomColorListeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+export function useRandomGoalColor(): boolean {
+  return useSyncExternalStore(
+    subscribeRandomColor,
+    getRandomColorSnapshot,
+    getServerRandomColorSnapshot,
+  );
+}
+
+export function toggleRandomGoalColor() {
+  const next = !getRandomColorSnapshot();
+  try {
+    if (next) localStorage.setItem(RANDOM_COLOR_KEY, "true");
+    else localStorage.removeItem(RANDOM_COLOR_KEY);
+  } catch {
+    // Ignore storage errors in restricted browsing contexts.
+  }
+  for (const listener of randomColorListeners) listener();
+}
+
+export function pickUniqueRandomColor(
+  usedColors: string[],
+  excludeColor?: string,
+): string {
+  const counts = new Map<string, number>();
+  for (const raw of usedColors) {
+    const normalized = raw.toUpperCase();
+    counts.set(normalized, (counts.get(normalized) ?? 0) + 1);
+  }
+  const excluded = excludeColor?.toUpperCase();
+  const unused = goalColors.filter(([, value]) => {
+    const upper = value.toUpperCase();
+    return !counts.has(upper) && upper !== excluded;
+  });
+  if (unused.length) {
+    return unused[Math.floor(Math.random() * unused.length)][1];
+  }
+
+  let minCount = Infinity;
+  for (const [, value] of goalColors) {
+    const count = counts.get(value.toUpperCase()) ?? 0;
+    if (count < minCount) minCount = count;
+  }
+  const leastUsed = goalColors.filter(([, value]) => {
+    const upper = value.toUpperCase();
+    return (counts.get(upper) ?? 0) === minCount && upper !== excluded;
+  });
+  const pool = leastUsed.length
+    ? leastUsed
+    : goalColors.filter(
+        ([, value]) => (counts.get(value.toUpperCase()) ?? 0) === minCount,
+      );
+  return pool[Math.floor(Math.random() * pool.length)][1];
+}

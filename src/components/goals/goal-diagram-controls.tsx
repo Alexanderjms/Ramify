@@ -2,6 +2,7 @@ import { useRef, type Dispatch, type SetStateAction } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { TooltipButton } from "@/components/tooltip";
 import ValidatedForm from "@/components/validated-form";
+import { toggleRandomGoalColor, useRandomGoalColor } from "./goal-colors";
 
 export function GoalDiagramSettings({
   id,
@@ -13,6 +14,7 @@ export function GoalDiagramSettings({
   onDelete: () => void;
 }) {
   const { t } = useLanguage();
+  const randomColor = useRandomGoalColor();
 
   return (
     <>
@@ -42,6 +44,32 @@ export function GoalDiagramSettings({
         >
           <i aria-hidden="true" className="bi bi-pencil" />
           {t("Editar meta")}
+        </button>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={randomColor}
+          onClick={toggleRandomGoalColor}
+          className="justify-between"
+        >
+          <span className="flex items-center gap-2.5">
+            <i aria-hidden="true" className="bi bi-palette" />
+            {t("Color aleatorio")}
+          </span>
+          <span
+            aria-hidden="true"
+            className={`inline-flex h-4 w-7 shrink-0 items-center rounded-full border p-0.5 transition-colors ${
+              randomColor
+                ? "justify-end border-blue-500/60 bg-blue-500/25"
+                : "justify-start border-zinc-700 bg-zinc-900"
+            }`}
+          >
+            <span
+              className={`size-2.5 rounded-full transition-colors ${
+                randomColor ? "bg-blue-400" : "bg-zinc-500"
+              }`}
+            />
+          </span>
         </button>
         <button
           type="button"

@@ -30,6 +30,7 @@ import { gooeyToast } from "goey-toast";
 import { errorMessage } from "@/lib/feedback";
 import { validText } from "@/lib/input-validation";
 import useLinkBranchTitle from "./use-link-branch-title";
+import { pickUniqueRandomColor, useRandomGoalColor } from "./goal-colors";
 
 export default function GoalDetails({
   id,
@@ -55,6 +56,7 @@ export default function GoalDetails({
   const deleteDialog = useRef<HTMLDialogElement>(null);
   const deleteBranchDialog = useRef<HTMLDialogElement>(null);
   const [deletingBranchId, setDeletingBranchId] = useState<string | null>(null);
+  const randomGoalColor = useRandomGoalColor();
   const { t } = useLanguage();
   const goal = goals.find((goal) => goal.id === id);
   const {
@@ -156,7 +158,14 @@ export default function GoalDetails({
     const trimmed = name.trim();
     const url = validResourceUrl(trimmed) ? trimmed : null;
     if (!trimmed || (!url && !validText(trimmed, 100))) return false;
-    const color = all.find((item) => item.id === parent)?.color ?? "#3B82F6";
+    const parentColor =
+      all.find((item) => item.id === parent)?.color ?? "#3B82F6";
+    const color = randomGoalColor
+      ? pickUniqueRandomColor(
+          all.map((item) => item.color),
+          parentColor,
+        )
+      : parentColor;
     const item: GoalActivity = {
       id: crypto.randomUUID(),
       name: url ? new URL(url).hostname.slice(0, 100) : trimmed,
