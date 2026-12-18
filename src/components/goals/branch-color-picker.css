@@ -58,10 +58,41 @@
     transform: translateY(-4px) scale(0.97);
   }
 }
+.branch-color-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
 .branch-color-popover h3 {
   font-size: 12px;
   font-weight: 500;
-  margin-bottom: 10px;
+  margin: 0;
+}
+.branch-color-pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #a1a1aa;
+}
+.branch-color-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: #e4e4e7;
+  cursor: pointer;
+}
+.branch-color-pagination button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.branch-color-pagination button:not(:disabled):hover {
+  background: #27272a;
 }
 .branch-color-swatches {
   display: grid;

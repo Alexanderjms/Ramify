@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type Dispatch,
+  type ReactNode,
   type SetStateAction,
 } from "react";
 import type { GoalView } from "@/lib/goal-view";
@@ -38,6 +39,7 @@ export default function GoalDiagram({
   onColor,
   onCollapseAll,
   onExpandAll,
+  viewToggle,
 }: {
   view: GoalView;
   onViewChange: Dispatch<SetStateAction<GoalView>>;
@@ -54,6 +56,7 @@ export default function GoalDiagram({
   onColor: (id: string, color: string) => void;
   onCollapseAll: () => void;
   onExpandAll: () => void;
+  viewToggle?: ReactNode;
 }) {
   const viewport = useRef<HTMLDivElement>(null);
   const { t, language } = useLanguage();
@@ -308,14 +311,17 @@ export default function GoalDiagram({
         );
       }}
     >
-      {!!activities.length && (
-        <div className="goal-create-action">{addButton("", "la meta")}</div>
-      )}
-      <GoalDiagramSettings
-        id={settingsId}
-        onEdit={onEditGoal}
-        onDelete={onDeleteGoal}
-      />
+      <div className="goal-top-actions">
+        {!!activities.length && (
+          <div className="goal-create-action">{addButton("", "la meta")}</div>
+        )}
+        {viewToggle}
+        <GoalDiagramSettings
+          id={settingsId}
+          onEdit={onEditGoal}
+          onDelete={onDeleteGoal}
+        />
+      </div>
       <GoalDiagramCanvas
         activities={activities}
         collapsed={collapsed}

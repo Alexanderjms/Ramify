@@ -12,11 +12,16 @@
   text-align: center;
   cursor: default;
 }
-.goal-settings-button {
+.goal-top-actions {
   position: absolute;
   top: 16px;
-  right: 24px;
-  z-index: 1;
+  right: max(24px, env(safe-area-inset-right));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.goal-settings-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -203,15 +208,8 @@
   }
 }
 .goal-create-action {
-  position: absolute;
-  top: 16px;
-  right: max(64px, env(safe-area-inset-right));
-  z-index: 1;
-}
-@media (max-width: 600px) {
-  .goal-create-action {
-    right: 52px;
-  }
+  display: flex;
+  align-items: center;
 }
 .goal-node-title {
   display: inline-flex;
@@ -396,9 +394,9 @@
   cursor: not-allowed;
 }
 @media (max-width: 600px) {
-  .goal-settings-button,
+  .goal-top-actions,
   .goal-settings-menu {
-    right: 12px;
+    right: max(12px, env(safe-area-inset-right));
   }
   .goal-canvas-tools {
     right: max(12px, env(safe-area-inset-right));
@@ -419,17 +417,18 @@
   .goal-canvas-tools button {
     min-height: 44px;
   }
-  .goal-create-action {
-    right: 52px;
+  .goal-top-actions {
+    right: max(10px, env(safe-area-inset-right));
+    gap: 6px;
   }
   .goal-create-action .goal-add-branch {
     gap: 5px;
     padding-inline: 7px;
     font-size: 11px;
   }
-  .goal-settings-button {
-    right: 10px;
-  }
+}
+.goal-table-row[data-details-selected] > * {
+  background: color-mix(in srgb, var(--branch-color, #3b82f6) 10%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   .goal-detail *,

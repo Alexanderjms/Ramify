@@ -40,7 +40,7 @@ export default function BranchDetails({
         target instanceof Element &&
         !panel!.contains(target) &&
         !target.closest(
-          "dialog[open], [popover]:popover-open, .goal-node-label, [data-sonner-toaster]",
+          "dialog[open], [popover]:popover-open, .goal-node-label, .goal-table-row, [data-sonner-toaster]",
         )
       );
     }
